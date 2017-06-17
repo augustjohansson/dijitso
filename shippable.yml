@@ -1,0 +1,16 @@
+language: python
+python:
+  - 2.7
+  - 3.6
+
+build:
+  ci:
+    - pip install flake8 mpi4py pytest
+    - pip install .
+    - python -m flake8 .
+    - python -m pytest -v test/
+    - cd test
+    - export MPISIZE=1
+    - mpirun -n 1 ./mpipytest.sh
+    - export MPISIZE=8
+    - mpirun -n 8 ./mpipytest.sh
