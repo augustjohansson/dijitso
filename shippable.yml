@@ -5,6 +5,7 @@ python:
 
 build:
   ci:
+    - pip install --upgrade pip
     - pip install flake8 mpi4py pytest pytest-cov
     - pip install .
     - python -m flake8 .
