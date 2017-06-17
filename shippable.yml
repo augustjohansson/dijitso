@@ -11,6 +11,6 @@ build:
     - python -m pytest -v test/
     - cd test
     - export MPISIZE=1
-    - mpirun -n 1 ./mpipytest.sh
+    - mpirun --allow-run-as-root -n 1 ./mpipytest.sh
     - export MPISIZE=8
-    - mpirun -n 8 ./mpipytest.sh
+    - mpirun --allow-run-as-root -n 8 ./mpipytest.sh

@@ -11,5 +11,5 @@ ${PYTHON} -B -m pytest -svl --cov-report html --cov=dijitso --junitxml report$MY
 for p in 1 4 8 16; do
   echo Running tests with mpi, n=$p
   export MPISIZE=$p
-  mpirun --allow-run-as-root -n $p ./mpipytest.sh
+  mpirun -n $p ./mpipytest.sh
 done
