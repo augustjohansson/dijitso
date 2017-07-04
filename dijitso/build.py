@@ -78,8 +78,10 @@ def make_compile_command(src_filename, lib_filename, dependencies,
         cxxflags.extend(build_params["cxxflags_opt"])
 
     # Create library names for all dependencies and additional given libs
-    deplibs = tuple(create_libname(depsig, cache_params)
-                    for depsig in dependencies)
+    deplibs = [create_libname(depsig, cache_params)
+                    for depsig in dependencies]
+
+    deplibs.extend(build_params["libs"])
 
     # Get compiler name
     args = [build_params["cxx"]]
