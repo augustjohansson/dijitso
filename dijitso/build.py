@@ -37,9 +37,11 @@ from dijitso.cache import compress_source_code
 
 
 def make_unique(dirs):
-    """Take a sequence of hashable items and return a tuple including each only once.
+    """Take a sequence of hashable items and return a tuple including each
+    only once.
 
     Preserves original ordering.
+
     """
     udirs = []
     found = set()
@@ -77,9 +79,10 @@ def make_compile_command(src_filename, lib_filename, dependencies,
     else:
         cxxflags.extend(build_params["cxxflags_opt"])
 
-    # Create library names for all dependencies and additional given libs
+    # Create library names for all dependencies and additional given
+    # libs
     deplibs = [create_libname(depsig, cache_params)
-                    for depsig in dependencies]
+               for depsig in dependencies]
 
     deplibs.extend(build_params["libs"])
 
@@ -120,7 +123,10 @@ def temp_dir(cache_params):
 
 
 def build_shared_library(signature, header, source, dependencies, params):
-    """Build shared library from a source file and store library in cache."""
+    """Build shared library from a source file and store library in
+    cache.
+
+    """
     cache_params = params["cache"]
     build_params = params["build"]
 
@@ -144,7 +150,8 @@ def build_shared_library(signature, header, source, dependencies, params):
     cmd = make_compile_command(temp_src_filename, temp_lib_filename,
                                dependencies, build_params, cache_params)
 
-    # Execute command to compile generated source code to dynamic library
+    # Execute command to compile generated source code to dynamic
+    # library
     status, output = get_status_output(cmd)
 
     # Move files to cache on success or a local dir on failure,
@@ -196,7 +203,8 @@ def build_shared_library(signature, header, source, dependencies, params):
         debug("Compilation succeeded. Files written to cache:\n" +
               "\n".join(files))
     else:
-        # Create filenames in a local directory to store files for reproducing failure
+        # Create filenames in a local directory to store files for
+        # reproducing failure
         fail_dir = create_fail_dir_path(signature, cache_params)
         make_dirs(fail_dir)
 
