@@ -369,7 +369,7 @@ def load_library(signature, cache_params):
         else:
             debug("Loaded %s from %s" % (signature, lib_filename))
     else:
-        raise RuntimeError
+        error("Invalid loader: %s" % cache_params["lib_loader"])
 
     if lib is not None:
         # Disk loading succeeded, register loaded library in memory
