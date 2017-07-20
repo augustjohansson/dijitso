@@ -23,6 +23,7 @@ from __future__ import unicode_literals
 from glob import glob
 import os
 import re
+import sys
 import ctypes
 from dijitso.system import ldd
 from dijitso.system import make_dirs
@@ -348,14 +349,27 @@ def load_library(signature, cache_params):
         debug("File %s does not exist" % (lib_filename,))
         return None
     debug("Loading %s from %s" % (signature, lib_filename))
-    try:
-        lib = ctypes.cdll.LoadLibrary(lib_filename)
-    except os.error as e:
-        lib = None
-        emsg = analyse_load_error(e, lib_filename, cache_params)
-        warning(emsg)
+
+    if cache_params["lib_loader"] == "ctypes":
+        try:
+            lib = ctypes.cdll.LoadLibrary(lib_filename)
+        except os.error as e:
+            lib = None
+            emsg = analyse_load_error(e, lib_filename, cache_params)
+            warning(emsg)
+        else:
+            debug("Loaded %s from %s" % (signature, lib_filename))
+    elif cache_params["lib_loader"] == "import":
+        try:
+            sys.path.append(os.path.dirname(lib_filename))
+            lib = __import__(signature)
+        except:
+            lib = None
+            warning("Something went wrong loading module")
+        else:
+            debug("Loaded %s from %s" % (signature, lib_filename))
     else:
-        debug("Loaded %s from %s" % (signature, lib_filename))
+        error("Invalid loader: %s" % cache_params["lib_loader"])
 
     if lib is not None:
         # Disk loading succeeded, register loaded library in memory

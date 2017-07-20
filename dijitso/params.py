@@ -104,6 +104,7 @@ def default_cache_params():
         lib_postfix=default_lib_postfix,
         lib_prefix="lib",
         lib_basename="dijitso-",
+        lib_loader="ctypes"
     )
     return p
 
