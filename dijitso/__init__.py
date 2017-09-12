@@ -22,7 +22,7 @@ from pkg_resources import get_distribution
 library builder."""
 
 __author__ = "Martin Sandve Alnæs"
-__version__ = get_distribution('FEniCS-dijitso').version
+__version__ = get_distribution('fenics-dijitso').version
 
 __all__ = ["validate_params", "jit", "extract_factory_function",
            "set_log_level"]
