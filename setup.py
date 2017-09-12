@@ -51,7 +51,7 @@ requires = ["numpy", "six"]
 if sys.version_info[0] == 2:
     requires.append("subprocess32")
 
-setup(name="FEniCS-dijitso",
+setup(name="fenics-dijitso",
       version=version,
       description="Distributed just-in-time building of shared libraries",
       author="Martin Sandve Alnæs",
