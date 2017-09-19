@@ -1,10 +1,11 @@
 Changelog
 =========
 
-2017.2.0 (unreleased)
+2017.2.0 (2017-09-19)
 ---------------------
 
-- Nothing changed yet
+- Add support for linking external libraries
+- Add support for creating a loadable module with __import__ with "lib_loader" parameter (ctypes, module)
 
 2017.1.0 (2017-05-09)
 ---------------------
