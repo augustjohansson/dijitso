@@ -153,7 +153,7 @@ def build_shared_library(signature, header, source, dependencies, params):
     # Execute command to compile generated source code to dynamic
     # library
     status, output = get_status_output(cmd)
-    
+
     # Move files to cache on success or a local dir on failure,
     # using safe lockfree move
     if status == 0:
