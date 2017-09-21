@@ -32,6 +32,12 @@ from dijitso.build import build_shared_library
 from dijitso.signatures import hash_params
 
 
+class DijitsoError(RuntimeError):
+    def __init__(self, message, err_info):
+        super(DijitsoError, self).__init__(message)
+        self.err_info = err_info
+
+
 def extract_factory_function(lib, name):
     """Extract function from loaded library.
 
@@ -147,6 +153,7 @@ def jit(jitable, name, params, generate=None,
     signature = name
     cache_params = params["cache"]
     lib = lookup_lib(signature, cache_params)
+    err_info = None
 
     if lib is None:
         # Since we didn't find the library in cache, we must build it.
@@ -168,7 +175,7 @@ def jit(jitable, name, params, generate=None,
             # NB! It's important to not raise exception on compilation
             # failure, such that we can reach wait() together with
             # other processes if any.
-            status, output, lib_filename = \
+            status, output, lib_filename, err_info = \
                 build_shared_library(signature, header, source, dependencies,
                                      params)
 
@@ -206,7 +213,10 @@ def jit(jitable, name, params, generate=None,
         # i.e. if compilation failed on builder process
         lib = load_library(signature, cache_params)
 
-    # TODO: Parse output to find error(s) for better error messages
+    if err_info:
+        # TODO: Parse output to find error(s) for better error messages
+        raise DijitsoError("Dijitso JIT compilation failed, see '%s' for details"
+                           % err_info['fail_dir'], err_info)
 
     # Return built library and its signature
     return lib, signature

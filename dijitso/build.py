@@ -26,7 +26,7 @@ import sys
 
 from dijitso.system import get_status_output, lockfree_move_file
 from dijitso.system import make_dirs, make_executable, store_textfile
-from dijitso.log import info, debug
+from dijitso.log import warning, info, debug
 from dijitso.cache import ensure_dirs, make_lib_dir, make_inc_dir
 from dijitso.cache import create_fail_dir_path
 from dijitso.cache import create_lib_filename, create_lib_basename, create_libname
@@ -202,6 +202,7 @@ def build_shared_library(signature, header, source, dependencies, params):
         files = sorted(files)
         debug("Compilation succeeded. Files written to cache:\n" +
               "\n".join(files))
+        err_info = None
     else:
         # Create filenames in a local directory to store files for
         # reproducing failure
@@ -239,7 +240,16 @@ def build_shared_library(signature, header, source, dependencies, params):
         log_filename = os.path.join(fail_dir, "error.log")
         store_textfile(log_filename, output)
 
-        info("Compilation failed! Sources, command, and "
-             "errors have been written to: %s" % (fail_dir,))
+        info("------------------- Start compiler output ------------------------")
+        info(output)
+        info("-------------------  End compiler output  ------------------------")
+        warning("Compilation failed! Sources, command, and "
+                "errors have been written to: %s" % (fail_dir,))
 
-    return status, output, lib_filename
+        err_info = {'src_filename': src_filename,
+                    'cmd_filename': cmd_filename,
+                    'readme_filename': readme_filename,
+                    'fail_dir': fail_dir,
+                    'log_filename': log_filename}
+
+    return status, output, lib_filename, err_info
