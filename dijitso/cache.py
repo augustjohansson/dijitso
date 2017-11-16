@@ -363,7 +363,7 @@ def load_library(signature, cache_params):
         try:
             sys.path.append(os.path.dirname(lib_filename))
             lib = __import__(signature)
-        except:
+        except Exception:
             lib = None
             warning("Something went wrong loading module")
         else:
