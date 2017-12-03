@@ -48,7 +48,7 @@ from dijitso.log import warning
 if os.name == "posix" and sys.version_info[0] < 3:
     try:
         import subprocess32 as subprocess
-    except:
+    except ImportError:
         warning("subprocess32 module not found! Using unsafe built-in "
                 "subprocess module instead. Install subprocess32 for "
                 "thread-safety and safe usage on OFED/Infiniband networks.")
@@ -151,7 +151,7 @@ def try_copy_file(src, dst):
     """
     try:
         shutil.copy(src, dst)
-    except:
+    except Exception:
         pass
 
 
