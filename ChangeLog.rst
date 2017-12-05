@@ -1,7 +1,7 @@
 Changelog
 =========
 
-2017.2.0 (2017-09-19)
+2017.2.0 (2017-12-05)
 ---------------------
 
 - Add support for linking external libraries
