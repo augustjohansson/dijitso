@@ -18,8 +18,6 @@
 
 """This module contains the main jit() function and related utilities."""
 
-from __future__ import unicode_literals
-
 import ctypes
 import numpy
 

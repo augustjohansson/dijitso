@@ -18,8 +18,6 @@
 
 """Utilities for disk cache features of dijitso."""
 
-from __future__ import unicode_literals
-
 from glob import glob
 import os
 import re

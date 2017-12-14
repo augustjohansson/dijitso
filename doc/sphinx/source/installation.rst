@@ -21,7 +21,6 @@ Requirements and dependencies
 DIJITSO requires Python version 2.7 or later and depends on the
 following Python packages:
 
-* six
 * NumPy
 
 These packages will be automatically installed as part of the

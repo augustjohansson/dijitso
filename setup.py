@@ -1,18 +1,16 @@
 # -*- coding: utf-8 -*-
-from __future__ import print_function
-
 from setuptools import setup
 from os.path import join
 import sys
 
 module_name = "dijitso"
 
-if sys.version_info < (2, 7):
-    print("Python 2.7 or higher required, please upgrade.")
+if sys.version_info < (3, 5):
+    print("Python 3.5 or higher required, please upgrade.")
     sys.exit(1)
 
 # Set version
-version = "2017.2.0"
+version = "2017.2.0.dev0"
 
 url = "https://bitbucket.org/fenics-project/%s/" % module_name
 tarball = None
@@ -37,17 +35,14 @@ Operating System :: POSIX :: Linux
 Operating System :: MacOS :: MacOS X
 Operating System :: Microsoft :: Windows
 Programming Language :: Python
-Programming Language :: Python :: 2
-Programming Language :: Python :: 2.7
 Programming Language :: Python :: 3
-Programming Language :: Python :: 3.4
 Programming Language :: Python :: 3.5
 Programming Language :: Python :: 3.6
 Topic :: Scientific/Engineering :: Mathematics
 Topic :: Software Development :: Libraries :: Python Modules
 """
 
-requires = ["numpy", "six"]
+requires = ["numpy"]
 if sys.version_info[0] == 2:
     requires.append("subprocess32")
 

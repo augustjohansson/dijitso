@@ -18,10 +18,6 @@
 
 """Utilities for interfacing with the system."""
 
-from __future__ import unicode_literals
-
-from six import string_types
-
 import os
 import sys
 import errno
@@ -59,7 +55,7 @@ else:
 
 def _get_status_output_subprocess(cmd, input=None, cwd=None, env=None):
     """Replacement for commands.getstatusoutput which does not work on Windows (or Python 3)."""
-    if isinstance(cmd, string_types):
+    if isinstance(cmd, str):
         cmd = cmd.strip().split()
     pipe = subprocess.Popen(cmd, shell=False, cwd=cwd, env=env,
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
@@ -73,7 +69,7 @@ def _get_status_output_subprocess(cmd, input=None, cwd=None, env=None):
 
 def _get_status_output_system(cmd):
     """Replacement for commands.getstatusoutput which does not work on Windows (or Python 3)."""
-    if not isinstance(cmd, string_types):
+    if not isinstance(cmd, str):
         cmd = " ".join(cmd)
     # Default return values
     status = 1

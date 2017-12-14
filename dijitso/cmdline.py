@@ -30,9 +30,6 @@ The 'args' argument to cmd_* is a Namespace object with the commandline argument
 
 """
 
-from __future__ import unicode_literals
-from __future__ import print_function
-
 import os
 import re
 

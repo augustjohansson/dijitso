@@ -18,8 +18,6 @@
 
 """Utilities for building libraries with dijitso."""
 
-from __future__ import unicode_literals
-
 import tempfile
 import os
 import sys

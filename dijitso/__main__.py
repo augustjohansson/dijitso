@@ -18,8 +18,6 @@
 
 """This is the commandline interface to dijitso. For usage help, run 'dijitso --help'."""
 
-from __future__ import print_function
-
 import sys
 import argparse
 

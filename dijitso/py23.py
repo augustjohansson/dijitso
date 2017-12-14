@@ -19,25 +19,13 @@
 
 """Python 2/3 compatibility utilities."""
 
-import six
 
-
-if not six.PY2:
-    unicode = str
-
-    def as_native_str(s):
-        "Return s as unicode string, decoded using utf-8 if necessary."
-        if isinstance(s, bytes):
-            return s.decode("utf-8")
-        else:
-            return s
-else:
-    def as_native_str(s):
-        "Return s as bytes string, encoded using utf-8 if necessary."
-        if isinstance(s, unicode):
-            return s.encode("utf-8")
-        else:
-            return s
+def as_native_str(s):
+    "Return s as unicode string, decoded using utf-8 if necessary."
+    if isinstance(s, bytes):
+        return s.decode("utf-8")
+    else:
+        return s
 
 
 def as_native_strings(stringlist):
@@ -46,7 +34,7 @@ def as_native_strings(stringlist):
 
 def as_bytes(s):
     "Return s if bytes, or encode unicode string to bytes using utf-8."
-    if isinstance(s, unicode):
+    if isinstance(s, str):
         return s.encode("utf-8")
     else:
         return s
