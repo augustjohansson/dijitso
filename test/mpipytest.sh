@@ -20,7 +20,7 @@
 
 # This script redirects output from a command to output.MYRANK
 
-: ${PYTHON:=python}
+: ${PYTHON:=python3}
 
 # See: http://docs.roguewave.com/threadspotter/2012.1/linux/manual_html/apas03.html
 if [ ! -z $OMPI_COMM_WORLD_RANK ]; then

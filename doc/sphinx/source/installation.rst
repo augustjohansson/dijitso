@@ -26,12 +26,6 @@ following Python packages:
 These packages will be automatically installed as part of the
 installation of DIJITSO, if not already present on your system.
 
-If running on a cluster with Infiniband with python 2,
-you also need to install a backport of the subprocess
-module from python 3 to get safe fork behaviour:
-
-* subprocess32
-
 Additionally, to run tests the following packages are needed
 
 * pytest
@@ -77,8 +71,7 @@ Instant's behaviour depened on following environment variables:
 
        - ``SUBPROCESS``
 
-           Uses pipes. Not OFED-fork safe on Python 2 unless
-           subprocess32 has been installed. Default.
+           Uses pipes. OFED-fork safe on Python 3. Default.
 
        - ``OS_SYSTEM``
 
@@ -86,4 +79,3 @@ Instant's behaviour depened on following environment variables:
 
 .. warning:: OFED-fork safe system call method might be required to
              avoid crashes on OFED-based (InfiniBand) clusters!
-             If using python 2, installing subprocess32 is recommended.

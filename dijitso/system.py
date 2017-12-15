@@ -29,28 +29,9 @@ import uuid
 import re
 from glob import glob
 import tempfile
+import subprocess
 
 from dijitso.log import warning
-
-
-# NOTE: subprocess in Python 2 is not OFED-fork-safe! Check subprocess.py,
-#       http://bugs.python.org/issue1336#msg146685
-#       OFED-fork-safety means that parent should not
-#       touch anything between fork() and exec(),
-#       which is not met in subprocess module. See
-#       https://www.open-mpi.org/faq/?category=openfabrics#ofa-fork
-#       http://www.openfabrics.org/downloads/OFED/release_notes/OFED_3.12_rc1_release_notes#3.03
-# However, subprocess32 backports the fix from Python 3 to 2.7.
-if os.name == "posix" and sys.version_info[0] < 3:
-    try:
-        import subprocess32 as subprocess
-    except ImportError:
-        warning("subprocess32 module not found! Using unsafe built-in "
-                "subprocess module instead. Install subprocess32 for "
-                "thread-safety and safe usage on OFED/Infiniband networks.")
-        import subprocess
-else:
-    import subprocess
 
 
 def _get_status_output_subprocess(cmd, input=None, cwd=None, env=None):
