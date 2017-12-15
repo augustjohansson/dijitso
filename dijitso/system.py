@@ -19,7 +19,6 @@
 """Utilities for interfacing with the system."""
 
 import os
-import sys
 import errno
 import io
 import gzip
