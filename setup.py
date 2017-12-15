@@ -43,8 +43,6 @@ Topic :: Software Development :: Libraries :: Python Modules
 """
 
 requires = ["numpy"]
-if sys.version_info[0] == 2:
-    requires.append("subprocess32")
 
 setup(name="fenics-dijitso",
       version=version,

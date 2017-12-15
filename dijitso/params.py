@@ -26,7 +26,7 @@ import numbers
 import configparser
 
 from dijitso.log import info, error, warning
-from dijitso.py23 import as_unicode
+from dijitso.str import as_unicode
 
 
 # Warning for fenics backwards compatibility:
