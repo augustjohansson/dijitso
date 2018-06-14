@@ -18,14 +18,12 @@
 
 """This module contains the main jit() function and related utilities."""
 
-from __future__ import unicode_literals
-
 import ctypes
 import numpy
 
 from dijitso.log import error
 from dijitso.params import validate_params
-from dijitso.py23 import as_unicode
+from dijitso.str import as_unicode
 from dijitso.cache import lookup_lib, load_library
 from dijitso.cache import write_library_binary, read_library_binary
 from dijitso.build import build_shared_library

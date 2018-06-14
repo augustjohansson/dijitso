@@ -18,8 +18,6 @@
 
 """Utilities for disk cache features of dijitso."""
 
-from __future__ import unicode_literals
-
 from glob import glob
 import os
 import re
@@ -360,14 +358,10 @@ def load_library(signature, cache_params):
         else:
             debug("Loaded %s from %s" % (signature, lib_filename))
     elif cache_params["lib_loader"] == "import":
-        try:
-            sys.path.append(os.path.dirname(lib_filename))
-            lib = __import__(signature)
-        except Exception:
-            lib = None
-            warning("Something went wrong loading module")
-        else:
-            debug("Loaded %s from %s" % (signature, lib_filename))
+        sys.path.append(os.path.dirname(lib_filename))
+        # Will raise an exception if it does not load correctly
+        lib = __import__(signature)
+        debug("Loaded %s from %s" % (signature, lib_filename))
     else:
         error("Invalid loader: %s" % cache_params["lib_loader"])
 

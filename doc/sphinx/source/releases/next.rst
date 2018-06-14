@@ -11,7 +11,7 @@ Summary of changes
           be published (and renamed) to list the most important
           changes in the new release.
 
-- Insert changes here
+- Remove Python 2 support. Now Python 3.5 or later is required.
 
 
 Detailed changes

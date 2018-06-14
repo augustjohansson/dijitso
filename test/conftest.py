@@ -1,12 +1,10 @@
 #!/usr/bin/env py.test
 # -*- coding: utf-8 -*-
 
-from __future__ import print_function
 import pytest
 import os
 import dijitso
 import ctypes
-from six import string_types
 
 
 @pytest.fixture()
@@ -168,7 +166,7 @@ def _jit_integer(jitable, comm=None, buildon="node",
                                  generate, send, receive, wait)
 
     assert lib is not None
-    assert isinstance(signature, string_types)
+    assert isinstance(signature, str)
 
     # Extract the factory function we want from library
     factory = dijitso.extract_factory_function(lib, "create_" + signature)

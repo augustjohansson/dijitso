@@ -16,9 +16,6 @@
 # You should have received a copy of the GNU Lesser General Public License
 # along with DIJITSO. If not, see <http://www.gnu.org/licenses/>.
 
-from __future__ import unicode_literals
-
-from six import string_types
 import hashlib
 
 # Arbitrarily chosen hash digest cutoff to keep filename lengths
@@ -39,7 +36,7 @@ def canonicalize_params_for_hashing(params):
     else:
         assert isinstance(params, dict)
         keys = sorted(params)
-        assert all(isinstance(key, string_types) for key in keys)
+        assert all(isinstance(key, str) for key in keys)
         items = []
         for k in keys:
             k = k.encode('utf-8')

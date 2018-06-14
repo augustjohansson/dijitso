@@ -16,10 +16,6 @@
 # You should have received a copy of the GNU Lesser General Public License
 # along with DIJITSO. If not, see <http://www.gnu.org/licenses/>.
 
-from __future__ import unicode_literals
-
-from six import string_types
-
 import logging
 
 __all__ = ['set_log_level', 'get_logger', 'get_log_handler', 'set_log_handler']
@@ -50,7 +46,7 @@ def set_log_level(level):
     """Set verbosity of logging. Argument is int or one of "INFO", "WARNING",
     "ERROR", or "DEBUG".
     """
-    if isinstance(level, string_types):
+    if isinstance(level, str):
         level = level.upper()
         assert level in ("INFO", "WARNING", "ERROR", "DEBUG")
         level = getattr(logging, level)

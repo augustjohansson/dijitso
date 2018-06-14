@@ -16,9 +16,6 @@
 # You should have received a copy of the GNU Lesser General Public License
 # along with DIJITSO. If not, see <http://www.gnu.org/licenses/>.
 
-from __future__ import unicode_literals
-from __future__ import print_function
-
 import pytest
 from dijitso.system import make_dirs
 from dijitso.mpi import create_comms_and_role

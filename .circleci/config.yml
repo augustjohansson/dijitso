@@ -10,7 +10,7 @@ jobs:
           name: Install dependencies  # Install with sudo as tests not run as superuser in circleci/python
           command: |
             sudo apt-get update && sudo apt-get install python3-mpi4py
-            sudo pip install flake8 pytest six numpy --upgrade
+            sudo pip install flake8 pytest numpy --upgrade
       - run:
           name: Install dijitso
           command: pip install . --user
