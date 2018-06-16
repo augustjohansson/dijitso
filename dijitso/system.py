@@ -311,7 +311,11 @@ def _lockfree_move_file(src, dst, recurse):
         # Otherwise do an atomic rename to make our file final
         try_rename_file(pub(ui), dst)
     if os.path.exists(src):
-        raise RuntimeError("Source file should not exist at this point!")
+        if recurse:
+            # Somebody already generated new dest file which we just backed up
+            pass
+        else:
+            raise RuntimeError("Source file should not exist at this point!")
     if not os.path.exists(dst):
         raise RuntimeError("Destination file should exist at this point!")
 
