@@ -264,12 +264,20 @@ def _lockfree_move_file(src, dst, recurse):
             s = f.read()
         with io.open(dst, "rb") as f:
             d = f.read()
+
+        # Uncompress gzipped files, as they contain a timestamp
+        # and will otherwise always differ
+        if (src[-3:] == '.gz'):
+            s = gzip.decompress(s)
+            d = gzip.decompress(d)
+
         if s == d:
             # Files are the same, just delete src instead of moving
             try_delete_file(src)
             return
         # Files differ, backup old file before moving file over it
-        backup = dst + ".old"
+        # Give a unique name to avoid clashes on multiple processes
+        backup = dst + "." + uuid.uuid4().hex + ".old"
         warning("Moving new file over differing existing file:\n"
                 "src: %s\ndst: %s\nbackup: %s" % (src, dst, backup))
         _lockfree_move_file(dst, backup, True)
