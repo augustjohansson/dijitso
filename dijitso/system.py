@@ -276,8 +276,7 @@ def _lockfree_move_file(src, dst, recurse):
             try_delete_file(src)
             return
         # Files differ, backup old file before moving file over it
-        # Give a unique name to avoid clashes on multiple processes
-        backup = dst + "." + uuid.uuid4().hex + ".old"
+        backup = dst + ".old"
         warning("Moving new file over differing existing file:\n"
                 "src: %s\ndst: %s\nbackup: %s" % (src, dst, backup))
         _lockfree_move_file(dst, backup, True)
