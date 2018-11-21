@@ -211,7 +211,7 @@ def cmd_grepfunction(args, params):
     categories = parse_categories(args.categories)
     no_body = args.no_body
 
-    pattern = ".*(" + name + ")[ ]*\((.*)"
+    pattern = r".*(" + name + r")[ ]*\((.*)"
     regex = re.compile(pattern)
 
     allmatches = grep_cache(regex, cache_params,
