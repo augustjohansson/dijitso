@@ -264,6 +264,13 @@ def _lockfree_move_file(src, dst, recurse):
             s = f.read()
         with io.open(dst, "rb") as f:
             d = f.read()
+
+        # Uncompress gzipped files, as they contain a timestamp
+        # and will otherwise always differ
+        if (src[-3:] == '.gz'):
+            s = gzip.decompress(s)
+            d = gzip.decompress(d)
+
         if s == d:
             # Files are the same, just delete src instead of moving
             try_delete_file(src)
@@ -311,7 +318,11 @@ def _lockfree_move_file(src, dst, recurse):
         # Otherwise do an atomic rename to make our file final
         try_rename_file(pub(ui), dst)
     if os.path.exists(src):
-        raise RuntimeError("Source file should not exist at this point!")
+        if recurse:
+            # Somebody already generated new dest file which we just backed up
+            pass
+        else:
+            raise RuntimeError("Source file should not exist at this point!")
     if not os.path.exists(dst):
         raise RuntimeError("Destination file should exist at this point!")
 
