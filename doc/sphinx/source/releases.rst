@@ -6,6 +6,7 @@ Release notes
    :maxdepth: 2
 
    releases/next
+   releases/v2019.1.0
    releases/v2018.1.0
    releases/v2017.1.0.post1
    releases/v2017.1.0
