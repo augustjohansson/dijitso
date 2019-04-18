@@ -10,7 +10,7 @@ if sys.version_info < (3, 5):
     sys.exit(1)
 
 # Set version
-version = "2019.1.0"
+version = "2019.2.0.dev0"
 
 url = "https://bitbucket.org/fenics-project/%s/" % module_name
 tarball = None
